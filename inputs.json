@@ -1,0 +1,119 @@
+{
+  "shoes": [
+    {
+      "id": "L1",
+      "foot": "L",
+      "size": 31,
+      "match": "x"
+    },
+    {
+      "id": "R1",
+      "foot": "R",
+      "size": 31,
+      "match": "x"
+    },
+    {
+      "id": "L2",
+      "foot": "L",
+      "size": 31,
+      "match": "y"
+    },
+    {
+      "id": "R2",
+      "foot": "R",
+      "size": 31,
+      "match": "y"
+    }
+  ],
+  "driers": [
+    {
+      "id": "dr1",
+      "kind": "active",
+      "unit": "old",
+      "boot": "a",
+      "zone": "bank",
+      "span": [
+        8,
+        14
+      ]
+    },
+    {
+      "id": "dr2",
+      "kind": "air",
+      "unit": "new",
+      "boot": "b",
+      "slots": [
+        "l"
+      ],
+      "span": [
+        10,
+        16
+      ]
+    },
+    {
+      "id": "dr3",
+      "kind": "weight",
+      "unit": "old",
+      "boot": "a",
+      "slot": "r",
+      "grams": 998
+    }
+  ],
+  "desk": [
+    {
+      "id": "d1",
+      "kind": "returned",
+      "shoe": "L1",
+      "counter": "lower",
+      "at": 8
+    },
+    {
+      "id": "d2",
+      "kind": "returned",
+      "shoe": "R2",
+      "counter": "upper",
+      "at": 9
+    },
+    {
+      "id": "d3",
+      "kind": "taken",
+      "shoe": "L2",
+      "counter": "lower",
+      "at": 13
+    }
+  ],
+  "holds": [
+    {
+      "id": "q1",
+      "style": "exact",
+      "expected": [
+        "L1",
+        "R1"
+      ]
+    },
+    {
+      "id": "q2",
+      "style": "replaceable",
+      "size": 31
+    }
+  ],
+  "mounts": [
+    {
+      "id": "r1",
+      "shoe": "L1",
+      "slot": "l",
+      "kind": "inserted",
+      "at": 9
+    },
+    {
+      "id": "r2",
+      "shoe": "R2",
+      "slot": "r",
+      "kind": "inserted",
+      "at": 10
+    }
+  ],
+  "dryRule": {
+    "minMinutes": 4
+  }
+}
