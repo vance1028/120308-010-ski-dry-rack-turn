@@ -1,0 +1,101 @@
+{
+  "contracts": {
+    "old": "old-pair",
+    "candidate": "left-X",
+    "oneActualPair": true,
+    "A": {
+      "equalSizeAllowed": true,
+      "deadline": 29
+    },
+    "B": {
+      "equalSizeAllowed": true,
+      "deadline": 27
+    },
+    "drier": {
+      "nextWindow": [
+        26,
+        31
+      ]
+    }
+  },
+  "before": [
+    {
+      "at": 20,
+      "kind": "physical-return",
+      "object": "old-pair",
+      "subject": "right"
+    },
+    {
+      "at": 24,
+      "kind": "can-use",
+      "object": "left-X",
+      "subject": "dry-proof"
+    },
+    {
+      "at": 24,
+      "kind": "both-orders-eligible",
+      "object": "left-X",
+      "subject": "A+B"
+    },
+    {
+      "at": 25,
+      "kind": "left-original-still-drying",
+      "object": "old-pair",
+      "subject": "left"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 25,
+        "kind": "confirmed-replacement",
+        "object": "A",
+        "subject": "left-X"
+      },
+      {
+        "at": 26,
+        "kind": "actually-collected",
+        "object": "A",
+        "subject": "left-X"
+      },
+      {
+        "at": 27,
+        "kind": "later-pair-accepted",
+        "object": "B",
+        "subject": "old-left"
+      },
+      {
+        "at": 31,
+        "kind": "old-left-dry-verified",
+        "object": "old-pair",
+        "subject": "left"
+      }
+    ],
+    [
+      {
+        "at": 25,
+        "kind": "replacement-deferred",
+        "object": "A",
+        "subject": "old-pair"
+      },
+      {
+        "at": 26,
+        "kind": "actually-collected",
+        "object": "B",
+        "subject": "left-X"
+      },
+      {
+        "at": 27,
+        "kind": "original-pair-reserved",
+        "object": "A",
+        "subject": "old-pair"
+      },
+      {
+        "at": 31,
+        "kind": "old-left-dry-verified",
+        "object": "old-pair",
+        "subject": "left"
+      }
+    ]
+  ]
+}
