@@ -45,57 +45,135 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          25,
+          "A-consents-new-combination",
+          "A",
+          "L-X+R-A"
+        ],
+        [
+          25,
+          "B-signs-late-slot",
+          "B",
+          "[31,33]"
+        ],
+        [
+          26,
+          "pair-actually-issued",
+          "A",
+          "L-X+R-A"
+        ],
+        [
+          32,
+          "pair-actually-issued",
+          "B",
+          "L-A+R-B"
+        ]
+      ],
+      "expected": "A 改配并实领，B 原窗不可交，后续拿复检过的新配。"
+    },
+    {
+      "observed": [
+        [
+          25,
+          "A-signs-later-original",
+          "A",
+          "[31,33]"
+        ],
+        [
+          26,
+          "pair-actually-issued",
+          "B",
+          "L-X+R-B"
+        ],
+        [
+          28,
+          "older-right-still-held",
+          "store",
+          "R-A"
+        ],
+        [
+          32,
+          "pair-actually-issued",
+          "A",
+          "L-A+R-A"
+        ]
+      ],
+      "expected": "保原配时 B 原窗实领，A 等复检并另约，原配右脚仍应保护。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "A": {
+      "right": "R-A",
+      "oldDeadline": 29,
+      "holdOriginalRightUntilPickup": true,
+      "laterAccepted": [
+        31,
+        33
+      ]
+    },
+    "B": {
+      "right": "R-B",
+      "oldDeadline": 27,
+      "laterAccepted": [
+        31,
+        33
+      ]
+    },
+    "early": {
+      "left": "L-X",
+      "onlyOneDryAt": 24,
+      "compatibleWith": [
+        "R-A",
+        "R-B"
+      ]
+    },
+    "later": {
+      "left": "L-A",
+      "earliestInspection": 31,
+      "compatibleWith": [
+        "R-A",
+        "R-B"
+      ]
+    },
+    "rightInitialEvidence": {
+      "R-A": "dry and held for A",
+      "R-B": "dry and held for B"
+    }
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 25,
-        "kind": "confirmed-replacement",
-        "object": "A",
-        "subject": "left-X"
-      },
-      {
-        "at": 26,
-        "kind": "actually-collected",
-        "object": "A",
-        "subject": "left-X"
-      },
-      {
-        "at": 27,
-        "kind": "later-pair-accepted",
-        "object": "B",
-        "subject": "old-left"
-      },
-      {
-        "at": 31,
-        "kind": "old-left-dry-verified",
-        "object": "old-pair",
-        "subject": "left"
-      }
+      24,
+      "both-rights-inspected",
+      "store",
+      "R-A+R-B"
     ],
     [
-      {
-        "at": 25,
-        "kind": "replacement-deferred",
-        "object": "A",
-        "subject": "old-pair"
-      },
-      {
-        "at": 26,
-        "kind": "actually-collected",
-        "object": "B",
-        "subject": "left-X"
-      },
-      {
-        "at": 27,
-        "kind": "original-pair-reserved",
-        "object": "A",
-        "subject": "old-pair"
-      },
-      {
-        "at": 31,
-        "kind": "old-left-dry-verified",
-        "object": "old-pair",
-        "subject": "left"
-      }
+      26,
+      "actual-pickup-request",
+      "B",
+      "B"
+    ],
+    [
+      28,
+      "actual-pickup-request",
+      "A",
+      "A"
+    ],
+    [
+      31,
+      "inspector-confirms-first-dry-reading",
+      "inspector",
+      "L-A"
+    ],
+    [
+      32,
+      "next-pickup-request",
+      "desk",
+      "A+B"
     ]
-  ]
+  ],
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
 }
